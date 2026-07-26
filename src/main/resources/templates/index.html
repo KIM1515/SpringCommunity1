@@ -3,9 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <title>메인 페이지</title>
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- 공통 CSS -->
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
-    <h1>메인페이지</h1>
+<div class="animal">
+    🐰 🐻 🐱 🐶 🐼 🦊 🐹 🐥
+</div>
+    <h1 class="page-title">
+        메인페이지
+    </h1>
     <!--세션에 loginMember가 있으면 로그인 상태로 판단-->
     <div th:if="${session.loginMember} != null">
         <img th:if="${session.loginMember.profileImage} != null"

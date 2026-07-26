@@ -39,7 +39,20 @@ public class WebConfig implements WebMvcConfigurer {
         // 클라이언트 프로필사진 업로드하는 폴더위치
         String 절대경로 = new File(uploadDir).getAbsolutePath();
         registry.addResourceHandler("/uploads/**") //DB표기 용도
-                .addResourceLocations("file"+uploadDir+"/");
+                .addResourceLocations("file:"+uploadDir+"/");
+        /*
+        file: : 콜론의 유무
+        프로토콜: 경로
+        : 은 어떤 종류의 경로다 를 알려주는 구분자
+        clsspath : 프로젝트 안에서 컴파일된 파일에서 찾기
+                    src/main/resorces/
+        file: 실제 컴퓨터의 디스크에서 데이터 찾기
+        http: 인터넷 URL에서 찾기
+
+        file: 뒤에 오는 문자열은 시스템 내부에 있는 파일 경로로
+                컴퓨터 디스크에서 해당 파일의 경로의 데이터를 찾으라는 명령어
+         */
+
 
         // 사업자 고객이 등록한 상품 이미지를 업로드 하는 폴더 위치
         registry.addResourceHandler("/store/**")

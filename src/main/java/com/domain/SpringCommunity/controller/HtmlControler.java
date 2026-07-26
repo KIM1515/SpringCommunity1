@@ -63,6 +63,15 @@ public class HtmlControler {
         return "redirect:/login";
     }
 
+    @GetMapping("/mypage")
+    public String mypageHtml(HttpSession session){
+        //세션에서 loginMember 꺼내기
+        Member loginMember = (Member) session.getAttribute("loginMember");
+        //로그인 안되어 있으면 꺼내기
+        if(loginMember == null) return "redirect:/login";
+        return "mypage";
+    }
+
     // session 으로만 작업
     // cookie session
 

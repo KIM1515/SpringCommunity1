@@ -1,0 +1,188 @@
+/* ===== 배경 ===== */
+body{
+    background: linear-gradient(135deg,#fff7e6,#ffeef8,#e8f8ff);
+    font-family:"Pretendard","Noto Sans KR",sans-serif;
+    min-height:100vh;
+}
+
+/* ===== 카드 ===== */
+.main-card{
+    max-width:650px;
+    margin:60px auto;
+    border:none;
+    border-radius:30px;
+    background:#ffffffee;
+    box-shadow:0 15px 35px rgba(255,170,200,.35);
+    padding:20px;
+    position:relative;
+    overflow:hidden;
+}
+
+/* 카드 위 장식 */
+.main-card::before{
+    content:"🐻 🐰 🐱 🐶 🐼";
+    position:absolute;
+    top:12px;
+    left:20px;
+    font-size:22px;
+}
+
+.main-card::after{
+    content:"🦊 🐹 🐥 🐧";
+    position:absolute;
+    bottom:12px;
+    right:20px;
+    font-size:20px;
+}
+
+/* ===== 제목 ===== */
+.page-title{
+    font-size:34px;
+    text-align:center;
+    font-weight:bold;
+    color:#ff6b9c;
+    margin:30px 0;
+}
+
+/* ===== 프로필 ===== */
+.profile-img{
+    width:150px;
+    height:150px;
+    border-radius:50%;
+    object-fit:cover;
+    border:6px solid #ffd6e8;
+    box-shadow:0 0 15px rgba(255,182,193,.8);
+    transition:.3s;
+}
+
+.profile-img:hover{
+    transform:scale(1.08) rotate(5deg);
+}
+
+/* ===== 버튼 ===== */
+.btn{
+    border-radius:50px;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.btn-primary{
+    background:#7dc8ff;
+    border:none;
+}
+
+.btn-primary:hover{
+    background:#58b5ff;
+    transform:translateY(-3px);
+}
+
+.btn-success{
+    background:#92df91;
+    border:none;
+}
+
+.btn-success:hover{
+    background:#6fd46d;
+    transform:translateY(-3px);
+}
+
+.btn-danger{
+    background:#ff8da1;
+    border:none;
+}
+
+.btn-danger:hover{
+    background:#ff6c89;
+    transform:translateY(-3px);
+}
+
+.btn-outline-secondary{
+    border-radius:50px;
+}
+
+/* ===== 입력창 ===== */
+.form-control{
+    border-radius:20px;
+    border:2px solid #ffd6e8;
+}
+
+.form-control:focus{
+    border-color:#ff8fc0;
+    box-shadow:0 0 10px rgba(255,150,190,.5);
+}
+
+/* ===== 카드 헤더 ===== */
+.card-header{
+    background:linear-gradient(90deg,#ffd6e8,#d9f4ff);
+    color:#ff4f88;
+    font-size:24px;
+    font-weight:bold;
+    border-radius:20px 20px 0 0;
+}
+
+/* ===== 테이블 ===== */
+.table{
+    border-radius:15px;
+    overflow:hidden;
+}
+
+.table th{
+    width:35%;
+    color:#ff6b9c;
+}
+
+/* ===== 인증 결과 ===== */
+#verifyResult{
+    color:#ff4f88;
+    font-weight:bold;
+}
+
+/* ===== 링크 ===== */
+a{
+    text-decoration:none;
+    font-weight:bold;
+}
+
+a:hover{
+    color:#ff6b9c;
+}
+
+/* ===== 귀여운 이모지 ===== */
+.animal{
+    text-align:center;
+    font-size:45px;
+    margin-bottom:15px;
+    animation:bounce 2s infinite;
+}
+
+@keyframes bounce{
+    0%,100%{
+        transform:translateY(0);
+    }
+    50%{
+        transform:translateY(-8px);
+    }
+}
+
+/* 화면 가운데 정렬 */
+.container{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+
+/* 동물 이모지 */
+.animal{
+    text-align:center;
+    font-size:40px;
+    margin-bottom:20px;
+}
+
+
+/* 카드 */
+.main-card{
+    width:100%;
+    max-width:600px;
+}
