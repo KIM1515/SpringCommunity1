@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: SpringCommunity
+# h2의 경우 인텔리제이의 h2와 스프링 부트에서 동작하는 db는 각각 분리된 개별 db
+# 만약에 스프링부트에서 실행하고 싶은 h2가 있다면 스프링부트에서 자동 완성하는 h2를 사용하면 안된다.
+  datasource:
+#    url: jdbc:h2:mem:community;MODE=MYSQL
+#    postgresql을 사용할 것이고 ://주소 :port번호 /db이름
+    url: jdbc:postgresql://localhost:5432/community
+    driver-class-name: org.postgresql.Driver
+    username: postgres #ql
+    password: 1234
+  sql:
+    init:
+      mode: always
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  configuration:
+    map-underscore-to-camel-case: true
