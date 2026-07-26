@@ -14,8 +14,8 @@
     -->
 
     <insert id = "insertMember">
-        insert into member (id, name, password, email, profile_image)
-        values (#{id}, #{name}, #{password}, #{email}, #{profile_image})
+        insert into member (id, name, password, email, profileImage)
+        values (#{id}, #{name}, #{password}, #{email}, #{profileImage})
         <!--mapper.xml에는 맨 뒤에 ; 안씀-->
     </insert>
 
@@ -46,7 +46,7 @@
 
     <!--로그인 시 아이디로 회원 1명 조회 (비밀번호는 암호화된 값)-->
     <select id="findById" parameterType="String">
-        select id, name, password, email, profile_image
+        select id, name, password, email, profileImage
         from member
         where id = #{id}
     </select>

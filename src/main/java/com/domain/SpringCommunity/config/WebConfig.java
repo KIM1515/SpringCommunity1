@@ -4,6 +4,8 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
+
+import java.io.File;
 // application.yaml 처럼 한 줄 설정으로 해결되지 않는 설정의 경우
 // 자바 클래스를 만들고, 클래스 위에 @Configuration 환경설정이라는 어노테이션 추가
 // implements WebMvcConfigurer = Spring MVC의 기본 동작을 설정 변경 할 수 있게 해주는 인터페이스
@@ -35,6 +37,7 @@ public class WebConfig implements WebMvcConfigurer {
     @Override
     public void addResourceHandlers(ResourceHandlerRegistry registry) {
         // 클라이언트 프로필사진 업로드하는 폴더위치
+        String 절대경로 = new File(uploadDir).getAbsolutePath();
         registry.addResourceHandler("/uploads/**") //DB표기 용도
                 .addResourceLocations("file"+uploadDir+"/");
 

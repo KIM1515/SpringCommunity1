@@ -17,5 +17,5 @@ public class Member {
     private String name;
     private String password;
     private String email;
-    private String profile_image;  // 저장된 프로필 이미지 파일 이름
+    private String profileImage;  // 저장된 프로필 이미지 파일 이름
 }

@@ -57,9 +57,9 @@ public class HtmlControler {
     }
 
     @PostMapping("/signup")
-    public String string(Member member, @RequestParam(value = "profileImage", required = false)
-                         MultipartFile profileImage){
-        memberService.회원가입기능(member, profileImage);
+    public String string(Member member, @RequestParam(value = "profileImg", required = false)
+                         MultipartFile profileImg){
+        memberService.회원가입기능(member, profileImg);
         return "redirect:/login";
     }
 
