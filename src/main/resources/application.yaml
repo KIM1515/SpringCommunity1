@@ -14,7 +14,7 @@ spring:
     init:
       mode: always
   mail:
-    host: smtp.gmaul.com
+    host: smtp.gmail.com
     port: 587
     username: kcy1515@gmail.com
     password: gnjd zngh uvoh ndfu
@@ -22,8 +22,8 @@ spring:
       mail:
         smtp:
           auth: true
-        starttls:
-          enable: true
+          starttls:
+            enable: true
 mybatis:
   mapper-locations: classpath:mapper/*.xml
   configuration:

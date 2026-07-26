@@ -47,11 +47,17 @@ public class EmailService {
     //인증 번호를 생성해서 발송
     public void 인증번호발송(String email){
          String 인증번호 = 인증번호생성();
+         /*
+         message는 누구에게(To) 제목(Subject) 내용(Text)만 담고
+         누가 보내는지(From)은 javaMailSender가 application.yaml에 작성되어 있는 정보
+         메일 보내기를 시도하는 것
+
+          */
 
         SimpleMailMessage message = new SimpleMailMessage();
         message.setTo(email);   // 메일 보내는 이메일 표기
         message.setSubject("[회사이름] 이메일 인증번호 입니다."); // 메일 제목
-        message.setText("인증번호는 [" + 인증번호 +"] 입니다. 회원가입 화면에 입력해주세요."); // 본문
+        message.setText("인증번호는 [ " + 인증번호 +" ] 입니다. 회원가입 화면에 입력해주세요."); // 본문
         javaMailSender.send(message);
         인증번호저장소.put(email,인증번호);
 

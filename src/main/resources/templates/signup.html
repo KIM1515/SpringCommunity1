@@ -28,12 +28,7 @@
         </div>
         <div>
             <label> 인증번호 :
-                <input type="text" name="code">
-            </label>
-        </div>
-        <div>
-            <label> 아이디 :
-                <input type="text" name="id" required>
+                <input type="text" id="code">
             </label>
             <button type="button" onclick="verifyEmailCode()">인증번호 확인</button>
             <span id="verifyResult"></span>
@@ -81,17 +76,49 @@ script는 body끝에 넣는 이유
 태그 + 태그 내부에 존재하는 속성이나 개발자나 소비자가 작성한 데이터
 -->
 <script>
+    /**
+     <input type="email" name="email" id="email" required>
+     <button type="button" onclick="sendEmailCode()">인증번호 발송</button>
+     *
+     * 인증번호 발송 버튼을 클릭하면 실행되는 함수
+     * onclick="sendEmailCode()" 로 연결되어 있다.
+     *
+     * document.getElementById("email").value
+     * html에서 id="email"인 input태그를 찾아서, 사용자가 입력한 이메일 값을 가저온다.
+     * document 웹 문서에서 id가 "email"인 요소를 찾는 자바스크립트 문법
+     * .value는 id가 email인 input에 입력된 값을 의미
+     *
+     * fetch는 자바스크립트에서 서버에 요청을 보내는 함수(=가능)
+     * /email/send?email=   백엔드 EmailController 에 있는 @PostMapping("/email/send")로 요청을 보내면서
+     * email 파라미터의
+     *
+     * encodeURIComponent(email) 이메일 안에 작성되어있는 @,.과 같은 특수문자가 URL주소에서
+     * 깨지지 않도록 안전한 상태로 변환해주는 기능
+     *
+     * {method:"POST"}
+     *
+     */
+
     function sendEmailCode() {
         const email = document.getElementById("email").value;
         fetch("/email/send?email="+encodeURIComponent(email),{method:"POST"})
-            .then(res => res.text())
-            .then(msg => alert(msg));
+            .then(res => res.text())    // 서버에서 전달한 텍스트를 받아
+            .then(msg => alert(msg));   // 소비자에게 msg라는 변수에 담아 백엔드에서 전달한 데이터를 반환
+            // alert 알림창으로 x나 확인 버튼을 클릭해야 닫을 수 있는 작은 화면
+        /*
+        백엔드 - 프론트엔드 개발에서 확인할 때
+        웹 F12 console창을 열어 어디서 문제가 방생했는지 확인
+         http://localhost:8080/email/verify?email=kcy1515%40gmail.com&code054447
+
+        스프링 부트의 경우 실행 화면에
+         */
     }
 
     function verifyEmailCode() {
         const email = document.getElementById("email").value;
         const code = document.getElementById("code").value;
-        fetch("/email/verify?email="+encodeURIComponent(email)+"&code"+encodeURIComponent(code),{method:"POST"})
+        fetch("/email/verify?email=" + encodeURIComponent(email) + "&code="+encodeURIComponent(code)
+            ,{method:"POST"})
             .then(res => res.text())
             .then(msg => {document.getElementById("verifyResult").innerText = msg});
     }
@@ -100,3 +127,14 @@ script는 body끝에 넣는 이유
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
 </body>
 </html>
+
+<!--
+026-07-26T12:11:22.269+09:00 ERROR 9980 --- [SpringCommunity] [nio-8080-exec-5] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: org.springframework.mail.MailSendException: Failed messages: org.eclipse.angus.mail.smtp.SMTPSendFailedException: 530-5.7.0 Must issue a STARTTLS command first. For more information, go to
+530-5.7.0  https://support.google.com/a/answer/3221692 and review RFC 3207
+530 5.7.0 specifications. 41be03b00d2f7-cbbb66b2843sm1775925a12.16 - gsmtp
+; message exceptions (1) are:
+Failed message 1: org.eclipse.angus.mail.smtp.SMTPSendFailedException: 530-5.7.0 Must issue a STARTTLS command first. For more information, go to
+530-5.7.0  https://support.google.com/a/answer/3221692 and review RFC 3207
+530 5.7.0 specifications. 41be03b00d2f7-cbbb66b2843sm1775925a12.16 - gsmtp
+] with root cause
+-->
