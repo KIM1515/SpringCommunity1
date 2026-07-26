@@ -1,0 +1,69 @@
+package com.domain.SpringCommunity.service;
+
+import lombok.RequiredArgsConstructor;
+import org.springframework.mail.SimpleMailMessage;
+import org.springframework.mail.javamail.JavaMailSender;
+import org.springframework.stereotype.Service;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Random;
+
+@Service
+@RequiredArgsConstructor
+public class EmailService {
+    private final JavaMailSender javaMailSender;
+
+    //이메일 : 인증번호를 임시 저장하는 저장소
+    private final Map<String,String> 인증번호저장소 = new HashMap<>();
+
+    // 인증번호 6자리 생성
+     public String 인증번호생성(){
+        Random random = new Random();   // Random 기능을 random
+
+        /*
+        String a = "안"
+        String a = "안녕"
+        String a = "안녕하세"   자바의 가비지 컬렉션으로 사용되지 않는 a변수들을 제거하면서 생성
+        String a = "안녕하세요"
+
+
+        StringBuilder =  숫자나 글자들을 한 글자씩 이어붙일 문자열 조립용 개체
+        String은 값을 합칠 때마다 새 객체가 생겨서 비효율적이라, 여러번 이어붙일때는 StringBuilder를 사용
+         */
+
+        StringBuilder sb = new StringBuilder();
+
+        for (int i =0; i <6; i++){  // 0~5까지 반복
+            /*
+            random.nextInt(10) 0~9 사이의 정수 하나를 무작위로 호출
+            무작위로 추출한 숫자를 sb.append문자열 조립기에 이어붙이겠다.
+             */
+            sb.append(random.nextInt(10));
+         }
+        return sb.toString(); // 반복이 모두 끝나면 sb에 쌓인 6개의 숫자를 문자열로 변환해서 반환
+    }
+
+    //인증 번호를 생성해서 발송
+    public void 인증번호발송(String email){
+         String 인증번호 = 인증번호생성();
+
+        SimpleMailMessage message = new SimpleMailMessage();
+        message.setTo(email);   // 메일 보내는 이메일 표기
+        message.setSubject("[회사이름] 이메일 인증번호 입니다."); // 메일 제목
+        message.setText("인증번호는 [" + 인증번호 +"] 입니다. 회원가입 화면에 입력해주세요."); // 본문
+        javaMailSender.send(message);
+        인증번호저장소.put(email,인증번호);
+
+    }
+
+    // 사용자가 입력한 인증번호가 맞는지 확인
+    public boolean 인증번호확인(String email, String userInputCode){
+         String 저장된인증번호 = 인증번호저장소.get(email);
+         if(저장된인증번호==null) return false;
+
+         boolean 일치 = 저장된인증번호.equals(userInputCode);
+         if (일치) 인증번호저장소.remove(email);
+         return 일치;
+    }
+}
