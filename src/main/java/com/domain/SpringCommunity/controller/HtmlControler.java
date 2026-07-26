@@ -8,6 +8,8 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.multipart.MultipartFile;
 
 /*
 @Controller나 @RestController의 경우
@@ -55,8 +57,9 @@ public class HtmlControler {
     }
 
     @PostMapping("/signup")
-    public String string(Member member){
-        memberService.회원가입기능(member);
+    public String string(Member member, @RequestParam(value = "profileImage", required = false)
+                         MultipartFile profileImage){
+        memberService.회원가입기능(member, profileImage);
         return "redirect:/login";
     }
 
@@ -80,6 +83,9 @@ public class HtmlControler {
         // 아이디 비밀번호가 존재한다면 세션에 로그인한 회원정보 저장
         // 비밀번호는 굳이 저장하지 않아도 된다.
         session.setAttribute("loginMember",loginMember);
+        // 로그인 세션(쿠키)의 유효시간을 30분으로 지정
+        // 브라우저에서 발급되는 JSESSIONID 쿠키가 30분간 활동없으면 자동 만료처리
+        session.setMaxInactiveInterval(60*30);
         return "redirect:/";
     }
     /**
